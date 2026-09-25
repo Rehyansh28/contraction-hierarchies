@@ -25,16 +25,26 @@ query-time speedup it gives over Dijkstra and A*.
 
 ## Project Structure
 
-cpp/ C++ core: graph, algorithms, CH preprocessing and query
-include/ch/ Header files
-src/ Implementation files
-apps/ Command-line executables
-tests/ Unit tests
-python/ OSM data fetching, parsing, and route visualization
-data/ Sample graphs (committed) and OSM extracts (gitignored)
-docs/ Design notes and report
-results/ Benchmark outputs and rendered routes
-
+```
+contraction-hierarchies/
+├── README.md
+├── CMakeLists.txt
+├── cpp/
+│   ├── include/ch/     # Header files (public interfaces)
+│   ├── src/            # Implementation files
+│   ├── apps/           # Command-line executables (preprocess, query, benchmark)
+│   └── tests/          # Unit tests
+├── python/             # OSM data fetching, parsing, route visualization
+├── data/
+│   ├── raw/            # OSM extracts (gitignored)
+│   ├── processed/      # Converted graph files (gitignored)
+│   └── samples/        # Small hand-verified test graphs (committed)
+├── docs/               # Design notes and project report
+└── results/
+    ├── benchmarks/     # Benchmark output data (gitignored)
+    ├── routes/         # Rendered route images (gitignored)
+    └── figures/        # Final report figures (committed)
+```
 
 ## Build
 
