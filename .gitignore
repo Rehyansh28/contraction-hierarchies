@@ -1,0 +1,26 @@
+# build artifacts
+build/
+*.o
+*.out
+*.exe
+
+# data (large, regenerable)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# results (regenerable)
+results/benchmarks/*
+results/routes/*
+!results/benchmarks/.gitkeep
+!results/routes/.gitkeep
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# editor/OS junk
+.vscode/
+.DS_Store
