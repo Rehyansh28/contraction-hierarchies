@@ -1,0 +1,7 @@
+* text=auto
+
+# keep LF in data files on every OS
+*.csv text eol=lf
+*.ch  text eol=lf
+
+*.png binary

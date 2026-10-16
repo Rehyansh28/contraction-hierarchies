@@ -1,26 +1,25 @@
-# build artifacts
 build/
+build-*/
+cmake-build-*/
 *.o
+*.a
 *.out
 *.exe
 
-# data (large, regenerable)
+# big generated data, folders kept with .gitkeep
 data/raw/*
-data/processed/*
 !data/raw/.gitkeep
+data/processed/*
 !data/processed/.gitkeep
 
-# results (regenerable)
-results/benchmarks/*
-results/routes/*
-!results/benchmarks/.gitkeep
-!results/routes/.gitkeep
-
-# python
 __pycache__/
 *.pyc
 .venv/
+venv/
 
-# editor/OS junk
 .vscode/
+.idea/
 .DS_Store
+
+# my notes, not for github
+docs/
