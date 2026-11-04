@@ -1,0 +1,30 @@
+Wrote results/figures/preprocessing_time.png
+Wrote results/figures/query_time.png
+Wrote results/figures/speedup.png
+Wrote results/figures/nodes_settled.png
+
+Values plotted (all read from the benchmark CSV files):
+
+jodhpur_small: 12616 nodes, 25865 edges
+  witness heap    runs  median s    min s    max s  shortcuts  CH mismatches  same hierarchy
+  binary             5     0.101    0.099    0.106      26477              0             yes
+  fibonacci          5     0.160    0.149    0.163      26477              0             yes
+  Fibonacci / binary preprocessing time (medians): 1.58
+  queries: 500 pairs x 5 repeats; 'median us' = median of the 5 per-repeat medians, spread = min-max of them
+  algorithm               median us          min-max us   mean us  mean settled  speedup   speedup min-max  mismatch
+  dijkstra_binary             341.9         337.9-344.9     337.5        6401.0     1.0x           1.0-1.0         0
+  dijkstra_fibonacci          545.0         540.5-556.3     545.8        6401.0     0.6x           0.6-0.6         0
+  astar_binary                148.6         145.1-150.7     180.0        1955.6     2.3x           2.3-2.3         0
+  ch_bidirectional              4.6             4.5-4.9       4.8          68.4    74.1x         69.6-77.3         0
+
+jodhpur_large: 80214 nodes, 175471 edges
+  witness heap    runs  median s    min s    max s  shortcuts  CH mismatches  same hierarchy
+  binary             5     1.149    1.141    1.153     184190              0             yes
+  fibonacci          5     1.817    1.814    1.819     184190              0             yes
+  Fibonacci / binary preprocessing time (medians): 1.58
+  queries: 500 pairs x 5 repeats; 'median us' = median of the 5 per-repeat medians, spread = min-max of them
+  algorithm               median us          min-max us   mean us  mean settled  speedup   speedup min-max  mismatch
+  dijkstra_binary            2311.6       2282.4-2532.5    2457.3       39577.6     1.0x           1.0-1.0         0
+  dijkstra_fibonacci         4040.6       4008.2-4323.2    4294.6       39577.3     0.6x           0.6-0.6         0
+  astar_binary                730.1         723.1-784.8    1044.5        9800.5     3.1x           2.9-3.5         0
+  ch_bidirectional             15.5           14.6-16.2      15.5         174.1   152.1x       142.4-163.6         0
