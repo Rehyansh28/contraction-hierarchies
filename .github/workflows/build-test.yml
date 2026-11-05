@@ -1,0 +1,94 @@
+# builds and tests on Windows (MSVC, MinGW) and macOS, Debug and Release
+# no network needed
+
+name: build-test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  msvc-and-macos:
+    name: ${{ matrix.os }} / ${{ matrix.config }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+        config: [Debug, Release]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # .gitattributes keeps csv files as LF on Windows too
+      - name: Check that sample CSVs were checked out with LF line endings
+        shell: python
+        run: |
+          from pathlib import Path
+          bad = [str(p) for p in Path("data/samples").glob("*.csv") if b"\r" in p.read_bytes()]
+          print("CSV files containing CR:", bad)
+          raise SystemExit(1 if bad else 0)
+
+      # Visual Studio is multi-config (--config), macOS uses CMAKE_BUILD_TYPE
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.config }}
+
+      - name: Build
+        run: cmake --build build --config ${{ matrix.config }} --parallel
+
+      - name: C++ tests
+        run: ctest --test-dir build -C ${{ matrix.config }} --output-on-failure
+
+      - name: Python unit tests
+        run: python -m unittest discover -s python -p "test_*.py" -v
+
+      - name: Python scripts smoke test (no network)
+        if: matrix.config == 'Release'
+        shell: bash
+        run: |
+          python -m pip install --quiet matplotlib
+          python python/machine_specs.py --build-dir build --out "$RUNNER_TEMP/machine_specs.txt"
+          python python/plot_benchmarks.py --bench-dir results/benchmarks --out-dir "$RUNNER_TEMP/figures"
+          python python/visualize_route.py --route results/routes/jodhpur_small_station_to_fort.csv --out "$RUNNER_TEMP/route.html"
+          python python/build_graph.py --help > /dev/null
+
+  mingw:
+    name: windows-latest (MinGW-w64 GCC) / ${{ matrix.config }}
+    runs-on: windows-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        config: [Debug, Release]
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+
+      # MinGW-w64 GCC + CMake + Ninja from MSYS2 (UCRT64)
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=${{ matrix.config }}
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: C++ tests
+        run: ctest --test-dir build --output-on-failure
