@@ -1,0 +1,7 @@
+# Machine and build used for the benchmark results in this folder (collected 2026-10-04 03:14 IST)
+CPU: Apple M4 (10 physical cores; benchmark is single-threaded)
+RAM: 24 GB
+OS: macOS 27.0 (build 26A428), arm64
+Compiler: Apple clang version 21.0.0 (clang-2100.1.1.101)
+Build: CMAKE_BUILD_TYPE=Release; actual compiler flags (from build-release/CMakeFiles/benchmark.dir/flags.make): -O2 -DNDEBUG -std=c++17 -arch arm64 -Wall -Wextra -Wpedantic
+Commands: benchmark --queries 500 --seed 1 --max-settled 1000 --preprocess-runs 5 (see docs/phase4_explanation.md section 5)

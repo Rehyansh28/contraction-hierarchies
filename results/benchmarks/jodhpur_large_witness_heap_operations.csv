@@ -1,0 +1,3 @@
+label,nodes,edges,witness_heap,witness_budget,searches,push,pop_min,decrease_key,decrease_key_per_pop_min,push_per_pop_min,pop_min_per_search,same_counts_in_all_runs
+jodhpur_large,80214,175471,binary,1000,1155759,31171659,20463093,5156761,0.252003,1.52331,17.7053,1
+jodhpur_large,80214,175471,fibonacci,1000,1155759,31171659,20463093,5156588,0.251995,1.52331,17.7053,1

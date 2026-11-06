@@ -1,0 +1,11 @@
+label,nodes,edges,witness_heap,witness_budget,run,preprocess_ms,shortcuts,augmented_edges,ch_query_mismatches,same_hierarchy_as_binary
+jodhpur_small,12616,25865,binary,1000,1,100.97,26477,52342,0,1
+jodhpur_small,12616,25865,fibonacci,1000,1,149.209,26477,52342,0,1
+jodhpur_small,12616,25865,binary,1000,2,99.2446,26477,52342,0,1
+jodhpur_small,12616,25865,fibonacci,1000,2,152.365,26477,52342,0,1
+jodhpur_small,12616,25865,binary,1000,3,99.4641,26477,52342,0,1
+jodhpur_small,12616,25865,fibonacci,1000,3,162.504,26477,52342,0,1
+jodhpur_small,12616,25865,binary,1000,4,105.218,26477,52342,0,1
+jodhpur_small,12616,25865,fibonacci,1000,4,159.547,26477,52342,0,1
+jodhpur_small,12616,25865,binary,1000,5,106.451,26477,52342,0,1
+jodhpur_small,12616,25865,fibonacci,1000,5,163.215,26477,52342,0,1

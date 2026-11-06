@@ -1,0 +1,5 @@
+label,nodes,edges,algorithm,witness_budget,seed,preprocess_ms,shortcuts,queries,query_repeats,unreachable,mean_query_us,mean_nodes_settled,mismatches
+jodhpur_large,80214,175471,dijkstra_binary,1000,1,,,500,5,0,2457.29,39577.6,0
+jodhpur_large,80214,175471,dijkstra_fibonacci,1000,1,,,500,5,0,4294.56,39577.3,0
+jodhpur_large,80214,175471,astar_binary,1000,1,,,500,5,0,1044.54,9800.45,0
+jodhpur_large,80214,175471,ch_bidirectional,1000,1,1148.003183,184190,500,5,0,15.5468,174.092,0

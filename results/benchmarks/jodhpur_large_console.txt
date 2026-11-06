@@ -1,0 +1,31 @@
+Graph 'jodhpur_large': 80214 nodes, 175471 edges
+CH preprocessing run 1 (witness heap binary): 1141.43 ms, 184190 shortcuts
+CH preprocessing run 1 (witness heap fibonacci): 1816.02 ms, 184190 shortcuts
+CH preprocessing run 2 (witness heap binary): 1148.9 ms, 184190 shortcuts
+CH preprocessing run 2 (witness heap fibonacci): 1813.94 ms, 184190 shortcuts
+CH preprocessing run 3 (witness heap binary): 1147.07 ms, 184190 shortcuts
+CH preprocessing run 3 (witness heap fibonacci): 1817.42 ms, 184190 shortcuts
+CH preprocessing run 4 (witness heap binary): 1150.03 ms, 184190 shortcuts
+CH preprocessing run 4 (witness heap fibonacci): 1818.2 ms, 184190 shortcuts
+CH preprocessing run 5 (witness heap binary): 1152.59 ms, 184190 shortcuts
+CH preprocessing run 5 (witness heap fibonacci): 1818.5 ms, 184190 shortcuts
+Fibonacci-witness hierarchy identical to binary-witness hierarchy: yes
+  finished query repeat 1 of 5
+  finished query repeat 2 of 5
+  finished query repeat 3 of 5
+  finished query repeat 4 of 5
+  finished query repeat 5 of 5
+  CH on the Fibonacci-witness hierarchy: 0 mismatches vs Dijkstra
+  witness heap binary: 1155759 searches, 31171659 push, 20463093 pop_min, 5156761 decrease_key
+  witness heap fibonacci: 1155759 searches, 31171659 push, 20463093 pop_min, 5156588 decrease_key
+
+algorithm            mean query (us)   mean settled   mismatches
+  dijkstra_binary      2457.29		39577.6		0
+  dijkstra_fibonacci   4294.56		39577.3		0
+  astar_binary         1044.54		9800.45		0
+  ch_bidirectional     15.5468		174.092		0
+
+Wrote results/benchmarks/jodhpur_large_queries.csv
+Wrote results/benchmarks/jodhpur_large_summary.csv
+Wrote results/benchmarks/jodhpur_large_preprocessing.csv
+Wrote results/benchmarks/jodhpur_large_witness_heap_operations.csv
