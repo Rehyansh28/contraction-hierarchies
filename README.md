@@ -1,5 +1,7 @@
 # Contraction Hierarchies Route Planner
 
+[![build-test](https://github.com/Rehyansh28/contraction-hierarchies/actions/workflows/build-test.yml/badge.svg)](https://github.com/Rehyansh28/contraction-hierarchies/actions/workflows/build-test.yml)
+
 A C++ implementation of shortest-path algorithms for road networks, built
 for a Data Structures & Algorithms course. It implements and compares three
 approaches to shortest-path queries: **Dijkstra's algorithm**, **A\***, and
